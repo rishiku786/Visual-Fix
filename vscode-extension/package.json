@@ -1,0 +1,42 @@
+{
+  "name": "visual-fix",
+  "displayName": "Visual Fix",
+  "description": "Click an element on your localhost site in Chrome, change it visually, and jump to the exact line of code to change.",
+  "version": "0.3.2",
+  "publisher": "visual-fix",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["visual editor", "tailwind", "react", "localhost", "ai"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "visualFix.copyPairingCode", "title": "Visual Fix: Copy Pairing Code" },
+      { "command": "visualFix.resetPairingCode", "title": "Visual Fix: Reset Pairing Code" },
+      { "command": "visualFix.showLog", "title": "Visual Fix: Show Change Log" },
+      { "command": "visualFix.restart", "title": "Visual Fix: Restart Connection" }
+    ],
+    "configuration": {
+      "title": "Visual Fix",
+      "properties": {
+        "visualFix.port": {
+          "type": "number",
+          "default": 5179,
+          "description": "First port to listen on (127.0.0.1 only). Other editor windows use the next free ports, up to +9."
+        },
+        "visualFix.saveAfterApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the file after applying a change so your dev server reloads straight away. Ctrl+Z still undoes it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository --skip-license"
+  }
+}
